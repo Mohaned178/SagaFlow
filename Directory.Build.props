@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <ArtifactsRoot Condition="'$(ArtifactsRoot)' == '' and '$(OS)' == 'Windows_NT'">$(TEMP)\SagaFlow\</ArtifactsRoot>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(ArtifactsRoot)' != ''">
+    <BaseIntermediateOutputPath>$(ArtifactsRoot)obj/$(MSBuildProjectName)/</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(ArtifactsRoot)bin/$(MSBuildProjectName)/</BaseOutputPath>
+  </PropertyGroup>
+</Project>

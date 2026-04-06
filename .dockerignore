@@ -1,0 +1,9 @@
+.git
+.vs
+**/bin/
+**/obj/
+build-diagnostic.txt
+order-api-build-diag.txt
+shipping-api-build-diag.txt
+orderservice-build.log
+tmp_update_mt.py

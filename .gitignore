@@ -1,0 +1,12 @@
+bin/
+obj/
+.artifacts/
+.vs/
+.dotnet/
+*.user
+*.suo
+*.dbmdl
+*.jfm
+*.cache
+*.log
+TestResults/

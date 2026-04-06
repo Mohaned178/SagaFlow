@@ -1,0 +1,137 @@
+services:
+
+  # ── Infrastructure ─────────────────────────────────────────────────────────
+
+  rabbitmq:
+    image: rabbitmq:management
+    container_name: sagaflow-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - sagaflow-network
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sagaflow-sqlserver
+    environment:
+      SA_PASSWORD: "SagaFlow@123"
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+    ports:
+      - "1433:1433"
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "/opt/mssql-tools18/bin/sqlcmd -S localhost -U SA -P \"$$SA_PASSWORD\" -Q \"SELECT 1\" -C > /dev/null || exit 1"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - sagaflow-network
+
+  # ── Services ───────────────────────────────────────────────────────────────
+
+  order-service:
+    build:
+      context: .
+      dockerfile: src/Services/OrderService/SagaFlow.OrderService.API/Dockerfile
+    container_name: sagaflow-order-service
+    ports:
+      - "5001:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__DefaultConnection: "Server=sqlserver;Database=SagaFlow.Orders;User Id=SA;Password=SagaFlow@123;TrustServerCertificate=True;MultipleActiveResultSets=True"
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Username: guest
+      RabbitMQ__Password: guest
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      sqlserver:
+        condition: service_healthy
+    networks:
+      - sagaflow-network
+    restart: on-failure
+
+  inventory-service:
+    build:
+      context: .
+      dockerfile: src/Services/InventoryService/SagaFlow.InventoryService.API/Dockerfile
+    container_name: sagaflow-inventory-service
+    ports:
+      - "5002:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__DefaultConnection: "Server=sqlserver;Database=SagaFlow.Inventory;User Id=SA;Password=SagaFlow@123;TrustServerCertificate=True;MultipleActiveResultSets=True"
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Username: guest
+      RabbitMQ__Password: guest
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      sqlserver:
+        condition: service_healthy
+    networks:
+      - sagaflow-network
+    restart: on-failure
+
+  payment-service:
+    build:
+      context: .
+      dockerfile: src/Services/PaymentService/SagaFlow.PaymentService.API/Dockerfile
+    container_name: sagaflow-payment-service
+    ports:
+      - "5003:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__DefaultConnection: "Server=sqlserver;Database=SagaFlow.Payments;User Id=SA;Password=SagaFlow@123;TrustServerCertificate=True;MultipleActiveResultSets=True"
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Username: guest
+      RabbitMQ__Password: guest
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      sqlserver:
+        condition: service_healthy
+    networks:
+      - sagaflow-network
+    restart: on-failure
+
+  shipping-service:
+    build:
+      context: .
+      dockerfile: src/Services/ShippingService/SagaFlow.ShippingService.API/Dockerfile
+    container_name: sagaflow-shipping-service
+    ports:
+      - "5004:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__DefaultConnection: "Server=sqlserver;Database=SagaFlow.Shipping;User Id=SA;Password=SagaFlow@123;TrustServerCertificate=True;MultipleActiveResultSets=True"
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Username: guest
+      RabbitMQ__Password: guest
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      sqlserver:
+        condition: service_healthy
+    networks:
+      - sagaflow-network
+    restart: on-failure
+
+networks:
+  sagaflow-network:
+    driver: bridge

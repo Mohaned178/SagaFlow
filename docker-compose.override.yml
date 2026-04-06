@@ -1,0 +1,36 @@
+# docker-compose.override.yml
+# Overrides for local development only. This file is NOT used in CI/CD or production.
+# It overrides appsettings to point at localhost instead of Docker service names,
+# allowing you to run individual services locally with `dotnet run` while
+# RabbitMQ and SQL Server run in Docker.
+
+services:
+
+  rabbitmq:
+    # Expose management UI on localhost for local dev inspection
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  sqlserver:
+    ports:
+      - "1433:1433"
+
+  order-service:
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      # When running the full stack via docker-compose, this points to the Docker service name.
+      # If running the service locally with dotnet run, override these in user secrets or
+      # local environment variables to use 'localhost' instead.
+
+  inventory-service:
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+
+  payment-service:
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+
+  shipping-service:
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
