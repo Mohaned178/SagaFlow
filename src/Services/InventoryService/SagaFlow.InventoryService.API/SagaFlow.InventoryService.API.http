@@ -1,0 +1,6 @@
+@SagaFlow.InventoryService.API_HostAddress = http://localhost:5204
+
+GET {{SagaFlow.InventoryService.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
