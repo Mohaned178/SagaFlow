@@ -7,14 +7,6 @@ using SagaFlow.PaymentService.Domain.Repositories;
 
 namespace SagaFlow.PaymentService.Application.Consumers;
 
-/// <summary>
-/// Handles <see cref="RefundPaymentCommand"/> sent by the OrderStateMachine as a compensating action.
-/// This consumer runs when shipping fails — it marks the payment as Refunded so the
-/// order can be cleanly cancelled.
-///
-/// Idempotency: duplicate refund messages are safely ignored. This is critical because
-/// the Saga state machine may retry compensation if it doesn't receive a timely response.
-/// </summary>
 public sealed class RefundPaymentConsumer : IConsumer<RefundPaymentCommand>
 {
     private readonly IPaymentRepository _payments;

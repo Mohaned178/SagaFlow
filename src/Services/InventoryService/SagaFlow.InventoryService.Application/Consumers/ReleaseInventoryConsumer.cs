@@ -8,11 +8,6 @@ using SagaFlow.InventoryService.Application.Common.Interfaces;
 
 namespace SagaFlow.InventoryService.Application.Consumers;
 
-/// <summary>
-/// Handles <see cref="ReleaseInventoryCommand"/> sent by the OrderStateMachine as a compensating action.
-/// This consumer runs when payment or shipping fails — it restores previously reserved stock.
-/// Implements idempotency: duplicate compensation messages do not double-restore stock.
-/// </summary>
 public sealed class ReleaseInventoryConsumer : IConsumer<ReleaseInventoryCommand>
 {
     private readonly IMediator _mediator;

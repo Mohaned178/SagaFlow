@@ -9,10 +9,6 @@ using SagaFlow.PaymentService.Infrastructure.Services;
 
 namespace SagaFlow.PaymentService.Infrastructure;
 
-/// <summary>
-/// Registers all Infrastructure layer services into the DI container.
-/// Called from Program.cs — keeps the API project free of infrastructure implementation details.
-/// </summary>
 public static class DependencyInjection
 {
     public static IServiceCollection AddPaymentInfrastructure(

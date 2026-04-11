@@ -8,17 +8,6 @@ using SagaFlow.PaymentService.Domain.Repositories;
 
 namespace SagaFlow.PaymentService.Application.Consumers;
 
-/// <summary>
-/// Handles <see cref="ProcessPaymentCommand"/> sent by the OrderStateMachine.
-///
-/// Behavior:
-///   - Always performs an idempotency check first. Duplicate messages re-publish the
-///     original outcome event without mutating state again.
-///   - If <see cref="IFailureSimulationService.ShouldFail"/> is true, publishes
-///     <see cref="PaymentFailedEvent"/> (triggers Saga compensation: release inventory → cancel order).
-///   - Otherwise, creates a Payment entity with a generated TransactionId and publishes
-///     <see cref="PaymentProcessedEvent"/> (triggers Saga to proceed to CreateShipment).
-/// </summary>
 public sealed class ProcessPaymentConsumer : IConsumer<ProcessPaymentCommand>
 {
     private readonly IPaymentRepository _payments;
@@ -102,11 +91,7 @@ public sealed class ProcessPaymentConsumer : IConsumer<ProcessPaymentCommand>
             msg.OrderId, transactionId);
     }
 
-    /// <summary>
-    /// Re-publishes the correct outcome event for a duplicate message.
-    /// Looks up the persisted payment to determine whether it was processed or failed.
-    /// </summary>
-    private async Task RepublishOutcomeAsync(ConsumeContext<ProcessPaymentCommand> context, Guid orderId)
+        private async Task RepublishOutcomeAsync(ConsumeContext<ProcessPaymentCommand> context, Guid orderId)
     {
         var payment = await _payments.GetByOrderIdAsync(orderId, context.CancellationToken);
 

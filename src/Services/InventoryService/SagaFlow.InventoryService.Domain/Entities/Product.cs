@@ -2,10 +2,6 @@ using SagaFlow.InventoryService.Domain.Exceptions;
 
 namespace SagaFlow.InventoryService.Domain.Entities;
 
-/// <summary>
-/// Aggregate root representing a product in the inventory.
-/// All stock mutations go through domain methods to enforce invariants.
-/// </summary>
 public sealed class Product
 {
     public Guid Id { get; private set; }
@@ -34,11 +30,7 @@ public sealed class Product
         };
     }
 
-    /// <summary>
-    /// Deducts stock for an order reservation.
-    /// Throws <see cref="InsufficientStockException"/> if not enough stock is available.
-    /// </summary>
-    public void ReserveStock(int quantity)
+        public void ReserveStock(int quantity)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(quantity);
 
@@ -49,10 +41,7 @@ public sealed class Product
         UpdatedAt = DateTime.UtcNow;
     }
 
-    /// <summary>
-    /// Restores previously reserved stock. Called as a compensating action.
-    /// </summary>
-    public void ReleaseStock(int quantity)
+        public void ReleaseStock(int quantity)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(quantity);
 
@@ -60,10 +49,7 @@ public sealed class Product
         UpdatedAt = DateTime.UtcNow;
     }
 
-    /// <summary>
-    /// Overrides the absolute stock level. Manual admin operation only — never used by the Saga.
-    /// </summary>
-    public void SetStock(int newQuantity)
+        public void SetStock(int newQuantity)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(newQuantity);
 

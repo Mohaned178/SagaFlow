@@ -19,12 +19,7 @@ public sealed class IdempotencyRepository : IIdempotencyRepository
             .AsNoTracking()
             .AnyAsync(r => r.Key == key, cancellationToken);
 
-    /// <summary>
-    /// Adds the idempotency record to the EF change tracker WITHOUT calling SaveChanges.
-    /// The record is committed atomically with the shipment entity changes
-    /// when the consumer calls IShipmentRepository.SaveChangesAsync().
-    /// </summary>
-    public Task StageAsync(string key, CancellationToken cancellationToken = default)
+        public Task StageAsync(string key, CancellationToken cancellationToken = default)
     {
         _context.IdempotencyRecords.Add(new IdempotencyRecord
         {

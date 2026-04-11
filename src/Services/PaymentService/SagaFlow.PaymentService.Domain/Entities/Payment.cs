@@ -2,26 +2,17 @@ using SagaFlow.PaymentService.Domain.Enums;
 
 namespace SagaFlow.PaymentService.Domain.Entities;
 
-/// <summary>
-/// Aggregate root representing a payment attempt within the SagaFlow order saga.
-/// All state transitions go through domain methods to maintain invariants.
-/// </summary>
 public sealed class Payment
 {
     public Guid Id { get; private set; }
 
-    /// <summary>The order this payment is associated with. Globally unique per saga instance.</summary>
-    public Guid OrderId { get; private set; }
+        public Guid OrderId { get; private set; }
 
     public decimal Amount { get; private set; }
 
     public PaymentStatus Status { get; private set; }
 
-    /// <summary>
-    /// Set when a payment is successfully processed.
-    /// Null for Pending, Failed, or Refunded payments.
-    /// </summary>
-    public string? TransactionId { get; private set; }
+        public string? TransactionId { get; private set; }
 
     public string CustomerId { get; private set; } = string.Empty;
 
@@ -30,10 +21,7 @@ public sealed class Payment
 
     private Payment() { }
 
-    /// <summary>
-    /// Creates a new payment in the Pending state.
-    /// </summary>
-    public static Payment Create(Guid orderId, decimal amount, string customerId)
+        public static Payment Create(Guid orderId, decimal amount, string customerId)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(amount);
         ArgumentException.ThrowIfNullOrWhiteSpace(customerId);
@@ -51,11 +39,7 @@ public sealed class Payment
         };
     }
 
-    /// <summary>
-    /// Marks the payment as successfully processed with the given transaction ID.
-    /// </summary>
-    /// <exception cref="InvalidOperationException">Thrown if the payment is not in Pending state.</exception>
-    public void MarkProcessed(string transactionId)
+        public void MarkProcessed(string transactionId)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(transactionId);
 
@@ -68,11 +52,7 @@ public sealed class Payment
         UpdatedAt = DateTime.UtcNow;
     }
 
-    /// <summary>
-    /// Marks the payment as failed with an optional reason.
-    /// </summary>
-    /// <exception cref="InvalidOperationException">Thrown if the payment is not in Pending state.</exception>
-    public void MarkFailed()
+        public void MarkFailed()
     {
         if (Status != PaymentStatus.Pending)
             throw new InvalidOperationException(
@@ -82,12 +62,7 @@ public sealed class Payment
         UpdatedAt = DateTime.UtcNow;
     }
 
-    /// <summary>
-    /// Marks the payment as refunded. Called by the Saga compensation path.
-    /// Only Processed payments can be refunded.
-    /// </summary>
-    /// <exception cref="InvalidOperationException">Thrown if the payment has not been processed.</exception>
-    public void MarkRefunded()
+        public void MarkRefunded()
     {
         if (Status != PaymentStatus.Processed)
             throw new InvalidOperationException(

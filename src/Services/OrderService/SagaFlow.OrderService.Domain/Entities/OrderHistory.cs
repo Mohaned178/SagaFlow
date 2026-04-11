@@ -1,8 +1,5 @@
 namespace SagaFlow.OrderService.Domain.Entities;
 
-/// <summary>
-/// Immutable audit trail row for a saga event or transition.
-/// </summary>
 public sealed class OrderHistory
 {
     public Guid Id { get; private set; }

@@ -7,14 +7,6 @@ using SagaFlow.ShippingService.Domain.Repositories;
 
 namespace SagaFlow.ShippingService.Application.Consumers;
 
-/// <summary>
-/// Handles <see cref="CancelShipmentCommand"/> sent by the OrderStateMachine as a compensating action.
-/// This consumer runs after a shipment was successfully created but a downstream failure
-/// requires the entire saga to be rolled back.
-///
-/// Idempotency: duplicate cancel messages are safely ignored. Critical because the Saga
-/// state machine may retry compensation if it doesn't receive a timely response.
-/// </summary>
 public sealed class CancelShipmentConsumer : IConsumer<CancelShipmentCommand>
 {
     private readonly IShipmentRepository _shipments;

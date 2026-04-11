@@ -8,10 +8,6 @@ using SagaFlow.InventoryService.Infrastructure.Persistence.Repositories;
 
 namespace SagaFlow.InventoryService.Infrastructure;
 
-/// <summary>
-/// Registers all Infrastructure layer services into the DI container.
-/// Called from Program.cs — keeps the API project free of infrastructure implementation details.
-/// </summary>
 public static class DependencyInjection
 {
     public static IServiceCollection AddInventoryInfrastructure(

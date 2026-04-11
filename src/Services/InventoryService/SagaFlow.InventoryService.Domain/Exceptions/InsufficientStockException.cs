@@ -1,9 +1,5 @@
 namespace SagaFlow.InventoryService.Domain.Exceptions;
 
-/// <summary>
-/// Thrown by <see cref="Entities.Product.ReserveStock"/> when the requested quantity
-/// exceeds current stock. The consumer catches this and publishes InventoryReservationFailedEvent.
-/// </summary>
 public sealed class InsufficientStockException : Exception
 {
     public Guid ProductId { get; }

@@ -1,8 +1,5 @@
 namespace SagaFlow.InventoryService.Domain.Exceptions;
 
-/// <summary>
-/// Thrown when a product is looked up by ID and does not exist in the database.
-/// </summary>
 public sealed class ProductNotFoundException : Exception
 {
     public Guid ProductId { get; }

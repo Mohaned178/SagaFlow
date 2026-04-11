@@ -9,12 +9,6 @@ using SagaFlow.InventoryService.Domain.Exceptions;
 
 namespace SagaFlow.InventoryService.Application.Consumers;
 
-/// <summary>
-/// Handles <see cref="ReserveInventoryCommand"/> sent by the OrderStateMachine.
-/// Implements idempotency: duplicate messages re-publish the success event without re-deducting stock.
-/// Publishes <see cref="InventoryReservedEvent"/> on success.
-/// Publishes <see cref="InventoryReservationFailedEvent"/> when stock is insufficient.
-/// </summary>
 public sealed class ReserveInventoryConsumer : IConsumer<ReserveInventoryCommand>
 {
     private readonly IMediator _mediator;

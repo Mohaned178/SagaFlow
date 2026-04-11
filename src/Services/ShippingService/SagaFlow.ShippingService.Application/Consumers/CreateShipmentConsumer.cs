@@ -8,18 +8,6 @@ using SagaFlow.ShippingService.Domain.Repositories;
 
 namespace SagaFlow.ShippingService.Application.Consumers;
 
-/// <summary>
-/// Handles <see cref="CreateShipmentCommand"/> sent by the OrderStateMachine.
-///
-/// Behavior:
-///   - Always performs an idempotency check first. Duplicate messages re-publish the
-///     original outcome event without mutating state again.
-///   - If <see cref="IFailureSimulationService.ShouldFail"/> is true, publishes
-///     <see cref="ShipmentFailedEvent"/> (triggers Saga's most complex compensation:
-///     RefundPayment → ReleaseInventory → Cancel).
-///   - Otherwise, generates a fake tracking number, persists the shipment, and publishes
-///     <see cref="ShipmentCreatedEvent"/> (triggers Saga to transition to Completed).
-/// </summary>
 public sealed class CreateShipmentConsumer : IConsumer<CreateShipmentCommand>
 {
     private readonly IShipmentRepository _shipments;
@@ -104,11 +92,7 @@ public sealed class CreateShipmentConsumer : IConsumer<CreateShipmentCommand>
             msg.OrderId, trackingNumber, msg.Address);
     }
 
-    /// <summary>
-    /// Re-publishes the correct outcome event for a duplicate message.
-    /// Looks up the persisted shipment to determine whether it was created or failed.
-    /// </summary>
-    private async Task RepublishOutcomeAsync(ConsumeContext<CreateShipmentCommand> context, Guid orderId)
+        private async Task RepublishOutcomeAsync(ConsumeContext<CreateShipmentCommand> context, Guid orderId)
     {
         var shipment = await _shipments.GetByOrderIdAsync(orderId, context.CancellationToken);
 

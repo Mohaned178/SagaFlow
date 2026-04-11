@@ -73,7 +73,7 @@ using (var scope = app.Services.CreateScope())
     catch (Exception ex)
     {
         logger.LogError(ex, "Failed to apply database migrations. The service will continue but may not function correctly.");
-        throw; // Re-throw in production to prevent a broken service from accepting traffic.
+        throw; 
     }
 }
 

@@ -2,10 +2,6 @@ using SagaFlow.OrderService.Domain.Enums;
 
 namespace SagaFlow.OrderService.Domain.Entities;
 
-/// <summary>
-/// Read model representing the customer-visible state of an order.
-/// The saga state machine updates this entity as the distributed workflow progresses.
-/// </summary>
 public sealed class Order
 {
     public Guid Id { get; private set; }

@@ -2,10 +2,6 @@ using MassTransit;
 
 namespace SagaFlow.ShippingService.API.Extensions;
 
-/// <summary>
-/// Encapsulates the base MassTransit + RabbitMQ configuration shared across all services.
-/// Each service calls this and optionally registers its own consumers via the delegate.
-/// </summary>
 public static class MassTransitExtensions
 {
     public static IServiceCollection AddMassTransitWithRabbitMq(
