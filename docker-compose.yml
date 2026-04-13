@@ -1,7 +1,5 @@
 services:
 
-  # ── Infrastructure ─────────────────────────────────────────────────────────
-
   rabbitmq:
     image: rabbitmq:management
     container_name: sagaflow-rabbitmq
@@ -41,8 +39,6 @@ services:
       start_period: 30s
     networks:
       - sagaflow-network
-
-  # ── Services ───────────────────────────────────────────────────────────────
 
   order-service:
     build:

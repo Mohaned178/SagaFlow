@@ -1,4 +1,3 @@
-# Stage 1: Build
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
@@ -13,13 +12,9 @@ RUN dotnet restore "src/Services/PaymentService/SagaFlow.PaymentService.API/Saga
 COPY . .
 RUN dotnet build "src/Services/PaymentService/SagaFlow.PaymentService.API/SagaFlow.PaymentService.API.csproj" \
     -c Release -o /app/build --no-restore
-
-# Stage 2: Publish
 FROM build AS publish
 RUN dotnet publish "src/Services/PaymentService/SagaFlow.PaymentService.API/SagaFlow.PaymentService.API.csproj" \
     -c Release -o /app/publish /p:UseAppHost=false --no-restore
-
-# Stage 3: Runtime
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
 WORKDIR /app
 EXPOSE 8080
